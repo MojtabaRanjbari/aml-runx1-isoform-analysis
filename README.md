@@ -27,7 +27,7 @@ Exon bins are assigned as follows (GRCh37/hg19, chr21, minus strand):
 4. Convert each bin to a fraction of the total *RUNX1* signal in the sample.
 5. Calculate Pearson and Spearman correlations between exon bins across patients.
 6. For each bin, split patients at the median and test 45 genetic categories (gene mutations and cytogenetic abnormalities) with two-sided Fisher's exact tests (11 × 45 = 495 tests), followed by Benjamini–Hochberg FDR correction.
-7. Plot significance heatmaps, mutation counts in low and high groups, mutation status of patients ordered by RUNX1:008 and RUNX1:009 fractions, and RUNX1:008 by European LeukemiaNet (ELN) risk group.
+7. Plot significance heatmaps, mutation counts in low and high groups, and mutation status of patients ordered by RUNX1:008 and RUNX1:009 fractions.
 8. Draw *RUNX1* gene models from the exon-bin coordinates (`ggplot2` and `Gviz`), including exon-bin expression of example samples and the cohort mean.
 
 ## Requirements
