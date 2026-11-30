@@ -367,15 +367,7 @@ dev.off()
 # binary colour scale (grey = wt, red = mut)
 heatmap.2(as.matrix(rex_89[,3:4]),trace="none", margins = c(18,15), Rowv=FALSE, Colv=FALSE,
           dendrogram="none", scale="none",col=c("grey90","red"),breaks=c(-0.5,0.5,1.5))
-# ---- 11. Clinical data ----
-clinical <- read.delim(file.path(data_dir, "ClinicalFollowup_2023-06-28.txt"), header = T)
-merge_RM_clinical <- merge(clinical, merge_RM, by.x = "label", by.y = "patient")
-merge_RM_clinical$label2 <- NULL
-colnames(merge_RM_clinical)[1] <- "patient"
-pdf(file.path(results_dir, "RUNX1_Clinical_analysis.pdf"), width = 8, height = 8)
-ggplot(merge_RM_clinical, aes(ELN, `RUNX1:008`)) + geom_boxplot()
-dev.off()
-# ---- 12. RUNX1 gene model (ggplot2) ----
+# ---- 11. RUNX1 gene model (ggplot2) ----
 library(ggplot2)
 library(scales) # Mb axis labels
 # exon coordinates (hg19, chr21)
@@ -426,7 +418,7 @@ ggplot(runx1_exon) +
         plot.title = element_text(hjust = 0.5, face="bold", size=16),
         legend.position = "bottom")
 dev.off()
-# ---- 13. RUNX1 transcript model (Gviz) ----
+# ---- 12. RUNX1 transcript model (Gviz) ----
 library(Gviz)
 bins <- data.frame(
   bin = paste0("RUNX1:0", sprintf("%02d", 1:11)),
@@ -474,7 +466,7 @@ plotTracks(
   main = "RUNX1 Gene Model from DEXSeq Bins",
   cex.main = 1.5)
 dev.off()
-# ---- 14. Exon-bin expression of samples 1299 and 1316 (Gviz) ----
+# ---- 13. Exon-bin expression of samples 1299 and 1316 (Gviz) ----
 library(Gviz)
 library(GenomicRanges)
 # RPK values of the two samples
@@ -511,7 +503,7 @@ plotTracks(
   sizes = c(1, 4, 3) # relative track heights
 )
 dev.off()
-# ---- 15. Compressed RUNX1 exon-bin model (ggplot2) ----
+# ---- 14. Compressed RUNX1 exon-bin model (ggplot2) ----
 library(dplyr)
 library(ggplot2)
 runx1_exon <- data.frame(
@@ -589,7 +581,7 @@ p <- ggplot() +
   theme( panel.grid = element_blank(), axis.text = element_blank(), axis.ticks = element_blank(), legend.position = "bottom", plot.margin = margin(12, 30, 12, 80))
 ggsave(file.path(results_dir, "RUNX1_gene_model_compressed.pdf"), p, width = 11, height = 5.5)
 p
-# ---- 16. Mean exon-bin expression across patients (Gviz) ----
+# ---- 15. Mean exon-bin expression across patients (Gviz) ----
 # bar chart
 library(Gviz)
 library(GenomicRanges)
