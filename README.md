@@ -14,10 +14,10 @@ Exon bins are assigned as follows (GRCh37/hg19, chr21, minus strand):
 
 | Exon bins | Assignment |
 | --- | --- |
-| RUNX1:009–011 | P1-associated (RUNX1c) |
+| RUNX1:009-011 | P1-associated (RUNX1c) |
 | RUNX1:008 | P2-associated (RUNX1a/b) |
-| RUNX1:003–007 | Shared (RUNX1a, b and c) |
-| RUNX1:001–002 | 3′ region (RUNX1b/c) |
+| RUNX1:003-007 | Shared (RUNX1a, b and c) |
+| RUNX1:001-002 | 3' region (RUNX1b/c) |
 
 ## Workflow
 
@@ -26,7 +26,7 @@ Exon bins are assigned as follows (GRCh37/hg19, chr21, minus strand):
 3. Normalize by bin length (reads per kilobase, RPK).
 4. Convert each bin to a fraction of the total *RUNX1* signal in the sample.
 5. Calculate Pearson and Spearman correlations between exon bins across patients.
-6. For each bin, split patients at the median and test 45 genetic categories (gene mutations and cytogenetic abnormalities) with two-sided Fisher's exact tests (11 × 45 = 495 tests), followed by Benjamini–Hochberg FDR correction.
+6. For each bin, split patients at the median and test 45 genetic categories (gene mutations and cytogenetic abnormalities) with two-sided Fisher's exact tests (11 x 45 = 495 tests), followed by Benjamini-Hochberg FDR correction.
 7. Plot significance heatmaps, mutation counts in low and high groups, and mutation status of patients ordered by RUNX1:008 and RUNX1:009 fractions.
 8. Draw *RUNX1* gene models from the exon-bin coordinates (`ggplot2` and `Gviz`), including exon-bin expression of example samples and the cohort mean.
 
@@ -50,7 +50,7 @@ BiocManager::install(c("Gviz", "GenomicRanges"))
 
 ## Acknowledgements
 
-This work was carried out during an Erasmus+ Traineeship (November 2025 – April 2026) at the Department of Hematology, Erasmus MC, Rotterdam. I thank Dr. Ningqing Liu for supervision and help throughout this project. The statistical workflow is adapted from R code written by Dr. Ningqing Liu.
+This work was carried out during an Erasmus+ Traineeship (November 2025 - April 2026) at the Department of Hematology, Erasmus MC, Rotterdam. I thank Dr. Ningqing Liu for supervision and help throughout this project. The statistical workflow is adapted from R code written by Dr. Ningqing Liu.
 
 ## Author
 
